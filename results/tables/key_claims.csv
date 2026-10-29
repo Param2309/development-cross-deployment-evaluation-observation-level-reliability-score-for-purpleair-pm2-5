@@ -1,0 +1,56 @@
+claim,quantity,value
+corpus,development rows,157085.0
+corpus,development sensors,18.0
+corpus,development sites,12.0
+qc/Development,units,12.0
+qc/Development,"mean recall (equal weight, %)",30.636090306289958
+qc/Development,mean precision (%),68.81186346733972
+qc/Development,mean failure prevalence (%),48.243524698435365
+qc/Development,mean of unit precision lifts,1.531277142639089
+qc/Development,ratio of mean precision to mean prevalence,1.4263440305714525
+qc/Development,hours-pooled lift,1.494030552144826
+qc/Barkjohn ambient,units,13.0
+qc/Barkjohn ambient,"mean recall (equal weight, %)",31.64966898371994
+qc/Barkjohn ambient,mean precision (%),73.10440316044028
+qc/Barkjohn ambient,mean failure prevalence (%),47.828701801452226
+qc/Barkjohn ambient,mean of unit precision lifts,1.5823442886158925
+qc/Barkjohn ambient,ratio of mean precision to mean prevalence,1.5284630443015832
+qc/Barkjohn ambient,hours-pooled lift,1.5122272857800967
+qc/Barkjohn smoke coll.,units,3.0
+qc/Barkjohn smoke coll.,"mean recall (equal weight, %)",27.049076619622497
+qc/Barkjohn smoke coll.,mean precision (%),73.87796986264385
+qc/Barkjohn smoke coll.,mean failure prevalence (%),59.322283920110294
+qc/Barkjohn smoke coll.,mean of unit precision lifts,1.352318441303409
+qc/Barkjohn smoke coll.,ratio of mean precision to mean prevalence,1.2453662431833508
+qc/Barkjohn smoke coll.,hours-pooled lift,1.3544858757062148
+fixed_threshold,pooled median of development LOSO scores,0.6575528752269434
+fixed_threshold/Development,units,12.0
+fixed_threshold/Development,kept share median (%),47.352884023399724
+fixed_threshold/Development,kept share min (%),25.768911055694097
+fixed_threshold/Development,kept share max (%),64.76377952755905
+fixed_threshold/Development,mean share of kept hours within tolerance (%),78.92490788990038
+fixed_threshold/Development,mean base rate (%),51.75647530156463
+fixed_threshold/Barkjohn ambient,units,13.0
+fixed_threshold/Barkjohn ambient,kept share median (%),42.958173368357244
+fixed_threshold/Barkjohn ambient,kept share min (%),33.419188667095945
+fixed_threshold/Barkjohn ambient,kept share max (%),57.42563429571304
+fixed_threshold/Barkjohn ambient,mean share of kept hours within tolerance (%),82.13951814732192
+fixed_threshold/Barkjohn ambient,mean base rate (%),52.17129819854777
+fixed_threshold/Barkjohn smoke coll.,units,3.0
+fixed_threshold/Barkjohn smoke coll.,kept share median (%),54.968666069829894
+fixed_threshold/Barkjohn smoke coll.,kept share min (%),22.29299363057325
+fixed_threshold/Barkjohn smoke coll.,kept share max (%),66.58653846153845
+fixed_threshold/Barkjohn smoke coll.,mean share of kept hours within tolerance (%),60.76233369675202
+fixed_threshold/Barkjohn smoke coll.,mean base rate (%),45.56031880250742
+fixed_threshold_leave_site_out/Development,units,12.0
+fixed_threshold_leave_site_out/Development,kept share median (%),47.101515889171594
+fixed_threshold_leave_site_out/Development,kept share min (%),25.020781379883623
+fixed_threshold_leave_site_out/Development,kept share max (%),66.39897113460988
+fixed_threshold_leave_site_out/Development,mean share of kept hours within tolerance (%),79.01159767020171
+fixed_threshold_leave_site_out/Development,mean base rate (%),51.75647530156463
+pairs/Rubidoux,average precision,0.4613749039364964
+pairs/Rubidoux,hours with reference >= 35,168.0
+pairs/Rubidoux,share of reference >= 35 retained at top-half (%),0.0
+pairs/NCORE,average precision,0.6408242356446934
+pairs/NCORE,hours with reference >= 35,245.0
+pairs/NCORE,share of reference >= 35 retained at top-half (%),20.0

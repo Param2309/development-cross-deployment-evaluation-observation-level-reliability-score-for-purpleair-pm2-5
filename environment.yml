@@ -1,0 +1,10 @@
+name: purpleair-reliability
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - poppler          # pdftoppm / pdfimages, used only by scripts/verification/compare_figures.py
+  - pip
+  - pip:
+      - -r requirements.txt
+      - -e .

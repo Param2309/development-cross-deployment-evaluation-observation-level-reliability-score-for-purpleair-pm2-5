@@ -1,0 +1,36 @@
+step,check,expected,observed,status,note
+1,public tree has no data inputs / paired files / credentials / absolute paths / caches / LaTeX aux files,none,none (only the allowed small provenance CSVs),PASS,111 files in extracted tree
+2,fresh venv install from requirements.txt + pip install -e .,no failure,installed without warnings or failures,PASS,"Python 3.13.16, Ubuntu 24.04.5 LTS"
+3,official source reachability (Zenodo; EPA; Dryad; doi.org),reachable,not reachable from the environment,INFO,all inputs are checksum-matched archived copies; none freshly downloaded
+3,SHA-256 of archived inputs (development; 4 Phoenix; 4 Rubidoux/NCORE; Barkjohn raw archive; Campmier workbook),match INPUT_SHA256_archived.txt,14 of 14 match,PASS,
+4,Barkjohn collocated table rebuilt from raw archive,"110,200 rows; 18 records; 0 duplicate keys; byte-identical",as expected (SHA-256 022e655d...),PASS,
+4,Barkjohn nearby table rebuilt from raw archive,"124,014 rows; 23 records; 0 duplicate keys; Atascadero_S split present; byte-identical",as expected (SHA-256 b31caa46...),PASS,
+4,India table rebuilt from Campmier workbook,byte-identical (SHA-256 ebefe996...),byte-identical,PASS,
+4,Rubidoux/NCORE downstream-input checks,"strict sensor sets; 1,124 and 453 hours; unique keys; PA = mean(A,B); RH/ref present; UTC hourly timestamps; A/B flag rule","all hold (1,124 and 453 hours; max |PA-mean(A,B)| 5.7e-14; flag rule 0 mismatches in 9,007 rows)",PASS,raw-to-paired stage not reproduced (accepted exception)
+5,pytest before full run,32 passed,32 passed (0 skipped),PASS,
+5,full pipeline run 1,exit 0,exit 0; 282 s; 16:48:06-16:52:48 UTC; no warnings,PASS,first attempt stopped at table1.py (output folder missing); see known issues
+6,verify_against_manuscript.py,71 of 71,71 PASS / 0 partial / 0 mismatch,PASS,
+6,Figure 2c at 50 % retention equals Table 2,33.924161; 32.144214; 28.266443,identical,PASS,
+6,run 1 CSVs vs results shipped in release candidate,identical,22 of 22 identical,PASS,
+6,regenerated figures vs locked manuscript figures,same plotted values and text,"identical; render-level offsets <= 0.05 pt (Fig 1), 0.5 pt (Fig 4 error-bar x); Fig 2 pixel-identical",PASS,
+6,regenerated figures vs v51 figures,only Fig 2 panel c differs (by design),as expected,PASS,
+6,manuscript compile (pdflatex/bibtex/pdflatex/pdflatex),23 pages; 0 errors; 0 undefined; 0 duplicate labels; 0 overfull,23 pages; 0; 0; 0; 0,PASS,2 underfull bibliography boxes; 3 hyperref title warnings; 1 float-only page
+7,full pipeline run 2 (separate output folder),exit 0,exit 0; 286 s; 16:53:09-16:57:55 UTC,PASS,
+7,run 1 vs run 2 machine-readable outputs,byte-identical,all 21 CSV and 8 PNG files identical (29 of 35 files),PASS,
+7,run 1 vs run 2 gzip files,byte-identical,not byte-identical; decompressed content identical,EXPLAINED,original run: header mtime only; fixed afterwards (mtime=0)
+7,run 1 vs run 2 figure PDFs,identical content,not byte-identical; identical after removing CreationDate/ModDate; rendered pages identical,EXPLAINED,4 files
+8,pytest after full runs,32 passed,32 passed,PASS,
+8,release-candidate files unchanged by verification,unchanged,unchanged (pristine == release-candidate ZIP; manuscript SHA-256 unchanged),PASS,
+8,development Zenodo licence,unverified; excluded,unverified; excluded (record not read),OPEN,
+8,planned GitHub URL not described as live,not live,not live,PASS,
+10,known issue: table1.py does not create output folder when PURPLEAIR_RESULTS is a fresh path,works with any output path,fails with fresh path; default results/ works,FIXED,fixed after final verification; see step 11 rows
+10,known issue: gzip header embeds modification time,byte-stable .csv.gz,header time differs,FIXED,fixed after final verification; see step 11 rows
+11,pytest after code fixes,all pass,34 passed (32 + 2 new),PASS,
+11,"clean-output run with nonexistent PURPLEAIR_RESULTS, no folder pre-created",exit 0,exit 0; 270 s; folders created by pipeline,PASS,17:03:19-17:07:49 UTC
+11,verify_against_manuscript.py after fixes,71 of 71,71 PASS / 0 mismatch,PASS,
+11,CSV outputs vs verified release candidate,identical,21 of 21 byte-identical; 8 PNG unchanged,PASS,
+11,gzip decompressed content vs prior verified content,identical,identical (both files),PASS,
+11,targeted gzip repeat in two fresh locations,byte-identical; mtime 0,byte-identical (also equal to full-run files); mtime 0,PASS,loso_scores.csv.gz and figure3_data_panel_a_surface.csv.gz
+11,figure PDFs between runs,same content,identical after removing CreationDate/ModDate; rendered pages identical,PASS,metadata dates may still differ
+11,manuscript files unchanged,unchanged,"main.tex, references.bib, locked figure PDFs unchanged",PASS,
+11,note: fig2.py / fig3.py run alone into a new directory need tables/ to exist,n/a,unchanged; run_all.sh unaffected,NOTE,

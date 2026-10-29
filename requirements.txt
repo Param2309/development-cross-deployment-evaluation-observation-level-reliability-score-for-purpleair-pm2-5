@@ -1,0 +1,11 @@
+# Versions used for the verified run (Python 3.13). Newer minor versions are expected to work but are untested.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+openpyxl==3.1.5
+pdfplumber==0.11.10
+requests
+pillow
+pytest

@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+# LaTeX auxiliary files
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+# Operating system / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# Data, intermediates and temporary results
+data/raw/
+data/analysis_inputs/
+data/generated/
+results/intermediate/
+*.tmp
+tmp/
+# Credentials and local configuration
+.env
+*.key
+*secret*
+*credentials*
+local_config.*
+# Archives
+*.zip

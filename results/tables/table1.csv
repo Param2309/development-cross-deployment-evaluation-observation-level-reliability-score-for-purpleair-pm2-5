@@ -1,0 +1,11 @@
+unit,n,prevalence,n_sensors,n_cities,start,end
+Phoenix (3 sensors pooled),2085,0.193,3,,2019-05-01,2019-05-29
+"Barkjohn ambient, pooled (13 cities)",103257,0.514,13,13,2018-01-01,2020-10-08
+"Barkjohn smoke, collocated, pooled (5 cities)",2058,0.441,5,5,2018-08-11,2019-11-04
+"Barkjohn smoke, nearby, pooled (10 cities)",15356,0.362,10,10,2020-07-31,2020-10-20
+"India, Bengaluru",7441,0.559,1,,2019-06-21,2020-07-31
+"India, Delhi",7504,0.385,1,,2018-07-24,2020-01-03
+"India, Hamirpur",3639,0.34,1,,2020-03-22,2021-01-11
+"India, pooled (secondary)",18584,0.446,3,,2018-07-24,2021-01-11
+"Rubidoux (4 sensors pooled, 1 site)",1124,0.33,4,,2025-01-01,2025-01-16
+"NCORE (1 sensor, 1 site)",453,0.6,1,,2020-09-07,2020-09-25

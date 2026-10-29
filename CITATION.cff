@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated article. A software DOI will be added after the archived release exists."
+title: "Code for: Development and cross-deployment evaluation of an observation-level reliability score for PurpleAir PM2.5 measurements"
+type: software
+authors:
+  - family-names: Anand
+    given-names: Param
+    affiliation: "Department of Computer Science, Clarkson University, Potsdam, NY 13699, USA"
+  - family-names: Yaqoob
+    given-names: Irfan
+    affiliation: "Department of Computer Science, Clarkson University, Potsdam, NY 13699, USA"
+  - family-names: Chaudhry
+    given-names: Shafique Ahmad
+    affiliation: "David D. Reh School of Business, Clarkson University, Potsdam, NY 13699, USA"
+license: BSD-3-Clause
+# Planned repository (not yet created, so no repository-code field is set): https://github.com/Param2309/observation-level-reliability-score-for-purpleair-pm2-5
+# Software copyright (see LICENSE) is held by Param Anand; the three authors listed here are the citation authors of the associated article.
+# Not yet known and deliberately omitted: ORCIDs, e-mail addresses, repository URL, release version/date, software DOI, article DOI.
+# Affiliations are copied from the manuscript's author block.

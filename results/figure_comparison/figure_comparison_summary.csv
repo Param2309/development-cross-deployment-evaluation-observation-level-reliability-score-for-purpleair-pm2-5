@@ -1,0 +1,29 @@
+figure,item,original,regenerated,value
+1,page size (pt) original | regenerated,410.6 x 269.4,410.6 x 269.4,
+1,characters only in original | only in regenerated (non-space character multiset),,,0
+1,mean absolute pixel difference (0-255) after resize,,,5.27
+1,"plotted values: rects (max abs difference, data units)","(14, 4)","(14, 4)",0.0482
+2,page size (pt) original | regenerated,449.2 x 227.3,449.2 x 227.3,
+2,characters only in original | only in regenerated (non-space character multiset),,,0
+2,mean absolute pixel difference (0-255) after resize,,,5.87
+2,"plotted values: c_HGB (max abs difference, data units)","(19, 2)","(19, 2)",3.6774
+2,"plotted values: c_Logistic (max abs difference, data units)","(19, 2)","(19, 2)",10.8235
+2,"plotted values: c_minusPA (max abs difference, data units)","(19, 2)","(19, 2)",12.2582
+2,"plotted values: b_HGB (max abs difference, data units)","(101, 2)","(101, 2)",0.0
+2,"plotted values: b_Logistic (max abs difference, data units)","(101, 2)","(101, 2)",0.0
+2,"plotted values: b_minusPA (max abs difference, data units)","(101, 2)","(101, 2)",0.0
+2,"plotted values: b_band_upper_p90 (max abs difference, data units)","(100, 2)","(100, 2)",0.0
+2,"plotted values: a_marker_rows (max abs difference, data units)","(12, 4)","(12, 4)",0.0
+3,page size (pt) original | regenerated,464.3 x 260.9,464.3 x 260.9,
+3,characters only in original | only in regenerated (non-space character multiset),,,0
+3,mean absolute pixel difference (0-255) after resize,,,2.58
+3,"plotted values: b_bar_pct (max abs difference, data units)","(6,)","(6,)",0.0
+3,"plotted values: b_line_auc (max abs difference, data units)","(6,)","(6,)",0.0
+3,"plotted values: c_bar_pct (max abs difference, data units)","(8,)","(8,)",0.0
+3,raster score surface (panel a): share of identical pixels | mean abs channel difference (0-255),"(508, 250, 3)","(508, 250, 3)",0.9973 | 0.009
+3,raster colour bar: share of identical pixels | mean abs channel difference (0-255),"(508, 26, 3)","(508, 26, 3)",0.9980 | 0.001
+4,page size (pt) original | regenerated,469.8 x 285.0,469.3 x 285.0,
+4,characters only in original | only in regenerated (non-space character multiset),,,0
+4,mean absolute pixel difference (0-255) after resize,,,3.85
+4,"plotted values: errorbar_lo_hi (max abs difference, data units)","(9, 2)","(9, 2)",0.0
+4,"plotted values: errorbar_x_pt (max abs difference, data units)","(9,)","(9,)",0.5
