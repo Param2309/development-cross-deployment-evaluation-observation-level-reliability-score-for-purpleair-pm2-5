@@ -8,10 +8,10 @@ A model trained on 157,085 hourly sensor-hours from 12 AQS sites (18 sensors) ra
 
 **Calibration versus ranking.** Concentration calibration returns a corrected PM2.5 value. This work does not change the reported concentration: it ranks individual observations by reference-defined agreement. The score is not a corrected concentration or a calibrated probability.
 
-## Repository metadata (planned)
+## Repository metadata
 
 * Full title (used for the article, `CITATION.cff` and any archive metadata): *Development and cross-deployment evaluation of an observation-level reliability score for PurpleAir PM2.5 measurements*.
-* Planned GitHub repository, **not yet created and not publicly accessible**: owner `Param2309`, name `observation-level-reliability-score-for-purpleair-pm2-5`, planned URL https://github.com/Param2309/observation-level-reliability-score-for-purpleair-pm2-5. The slug is used only for the repository name and URL.
+* GitHub repository (currently private): owner `Param2309`, name `observation-level-reliability-score-for-purpleair-pm2.5`, URL https://github.com/Param2309/observation-level-reliability-score-for-purpleair-pm2.5. The slug is used only for the repository name and URL.
 * No release version, release date or DOI exists yet.
 
 ## Status

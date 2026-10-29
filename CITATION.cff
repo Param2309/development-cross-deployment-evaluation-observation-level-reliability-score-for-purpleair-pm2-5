@@ -13,7 +13,7 @@ authors:
     given-names: Shafique Ahmad
     affiliation: "David D. Reh School of Business, Clarkson University, Potsdam, NY 13699, USA"
 license: BSD-3-Clause
-# Planned repository (not yet created, so no repository-code field is set): https://github.com/Param2309/observation-level-reliability-score-for-purpleair-pm2-5
+repository-code: "https://github.com/Param2309/observation-level-reliability-score-for-purpleair-pm2.5"
 # Software copyright (see LICENSE) is held by Param Anand; the three authors listed here are the citation authors of the associated article.
-# Not yet known and deliberately omitted: ORCIDs, e-mail addresses, repository URL, release version/date, software DOI, article DOI.
+# Not yet known and deliberately omitted: ORCIDs, e-mail addresses, release version/date, software DOI, article DOI.
 # Affiliations are copied from the manuscript's author block.
