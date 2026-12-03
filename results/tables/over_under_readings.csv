@@ -1,0 +1,3 @@
+dataset,outside_tolerance,over_readings,under_readings,pct_over,pct_under
+Training dataset,69636,59376,10260,85.26624159917284,14.733758400827156
+Phoenix,1682,2,1680,0.11890606420927466,99.88109393579072

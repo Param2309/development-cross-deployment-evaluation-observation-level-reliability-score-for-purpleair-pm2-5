@@ -1,0 +1,5 @@
+score,n_ref_ge35,retained,retained_pct
+"HGB, reading + RH",775,7,0.9032258064516129
+"Logistic, reading + RH",775,7,0.9032258064516129
+Monotone rule,775,5,0.6451612903225806
+Random,775,372,48.0

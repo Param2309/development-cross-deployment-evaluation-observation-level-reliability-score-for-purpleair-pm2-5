@@ -1,5 +1,0 @@
-raw rows 1513776; distinct keys 126148; r>=1 rows are kept here (filter applied downstream)
-collocated: 110200 rows, 18 records, 2018-01-01 00:00:00 .. 2020-10-08 11:00:00, duplicate keys 0, sha256 022e655d61823427ed97422f8cb1a3b8702e2cae46f4125bf8848990c676201a
-  vs archived: {'rows_new': 110200, 'rows_archived': 110200, 'same_columns': True, 'same_row_order_and_keys': True, 'max_abs_diff': {'RH': 0.0, 'PA': 0.0, 'ref': 0.0}, 'monitortype_equal': True} archived sha256 022e655d61823427ed97422f8cb1a3b8702e2cae46f4125bf8848990c676201a
-nearby: 124014 rows, 23 records, 2018-01-01 00:00:00 .. 2020-10-20 11:00:00, duplicate keys 0, sha256 b31caa46ffbc783ac9952f1d59a06bab732806931d580efd317b2378aad63ee8
-  vs archived: {'rows_new': 124014, 'rows_archived': 124014, 'same_columns': True, 'same_row_order_and_keys': True, 'max_abs_diff': {'RH': 0.0, 'PA': 0.0, 'ref': 0.0}, 'monitortype_equal': True} archived sha256 b31caa46ffbc783ac9952f1d59a06bab732806931d580efd317b2378aad63ee8

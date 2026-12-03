@@ -1,0 +1,26 @@
+{
+  "fixed_config": {
+    "learning_rate": 0.06,
+    "max_iter": 250,
+    "max_leaf_nodes": 31,
+    "l2_regularization": 1.0
+  },
+  "fixed_mean_loso_auc": 0.8329684407015595,
+  "best_trial": 8,
+  "best_config": {
+    "learning_rate": 0.02902611884153732,
+    "max_iter": 488,
+    "max_leaf_nodes": 15,
+    "l2_regularization": 9.218742350231167
+  },
+  "best_mean_loso_auc": 0.8331745366202851,
+  "difference_best_minus_fixed": 0.00020609591872555733,
+  "trial_min": 0.8326748333199063,
+  "trial_max": 0.8331745366202851,
+  "n_trials": 10,
+  "sampler": "TPESampler(seed=42)",
+  "sites_improved": 8,
+  "sites_worsened": 4,
+  "max_abs_site_change": 0.0012288059163059195,
+  "data": "training dataset only (157,085 observations); no external dataset read"
+}

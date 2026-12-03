@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "purpleair-reliability"
-version = "0.1.0"
-description = "Code for the observation-level reliability score for PurpleAir PM2.5 measurements"
-requires-python = ">=3.11"
-dependencies = ["numpy", "pandas", "scikit-learn", "scipy", "matplotlib", "openpyxl", "pdfplumber"]
+version = "1.0.0"
+description = "Observation-level reliability score for PurpleAir PM2.5 measurements: analysis code"
+requires-python = ">=3.13"
+dependencies = ["numpy", "pandas", "scikit-learn", "scipy", "matplotlib", "openpyxl", "optuna"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

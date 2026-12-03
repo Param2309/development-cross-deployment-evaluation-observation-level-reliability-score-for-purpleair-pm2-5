@@ -1,48 +1,55 @@
-# Data
+# Input data
 
-No third-party data are stored in this repository. Source terms are summarised in `DATA_LICENSES.md`: the EPA datasets (ScienceHub licence, ordinarily U.S. public domain, subject to the EPA disclaimer) and the Dryad India data (CC0) could be redistributed in principle but are excluded and rebuilt or downloaded instead; PurpleAir API-derived files may not be redistributed; the development Zenodo record's licence is not yet verified. The repository therefore provides filenames, schemas, checksums and rebuild scripts. The full machine-readable inventory is `DATA_SOURCES.csv`.
+No third-party data are stored in this repository. Download each source from the DOI given below, place the file under `data/raw/`
+(or under `$PURPLEAIR_DATA_ROOT/raw/`) with exactly the filename shown, and check the SHA-256 value. Then run `python run.py main`, which
+first builds the analysis tables in `data/processed/` (`scripts/00_prepare_inputs.py`).
 
-Point the code at your copy of the analysis inputs with
+```
+data/
+  raw/         original downloads, unchanged (ignored by git)
+  external/    reserved for further public inputs (empty; none are used by the current manuscript)
+  processed/   tables built by scripts/00_prepare_inputs.py (ignored by git)
+```
 
-    export PURPLEAIR_DATA_ROOT=/path/to/data_root      # default: <repo>/data/raw (git-ignored)
+## Required files
 
-## Layout expected below `PURPLEAIR_DATA_ROOT`
-
-| Path | Role | Source | Raw-to-input stage |
+| Dataset (role) | Source and DOI | Expected path | SHA-256 |
 |---|---|---|---|
-| `development/r0_5km_processeddata_PA_AQS_Jan2021_Aug2023_Final.csv` | Development corpus (12 AQS sites, 18 sensors) | Mathieu-Campbell et al., doi:10.5281/zenodo.14109565 | none (provider file) |
-| `external/Phoenix/{PA01,PA03,PA05}_durango_pm25pm10.csv`, `ref-met_durango_may.csv` | Phoenix collocation | Clements, EPA, doi:10.23719/1531904 | none (provider files) |
-| `external/Barkjohn/barkjohn_hourly_unique.csv` | Documented collocations (18 records) | derived from Barkjohn EPA dataset, doi:10.23719/1528138 | **reproduced exactly** by `scripts/preprocessing/build_barkjohn_hourly.py` |
-| `external/Barkjohn_nearby_v2/barkjohn_hourly_unique.csv` | Ambient + nearby-reference smoke (23 records) | same | **reproduced exactly**, same script |
-| `external/India/pub_long.csv` | Delhi, Bengaluru, Hamirpur | Campmier et al., doi:10.6078/D1RQ70 | **reproduced exactly** by `scripts/preprocessing/prepare_india.py` |
-| `external/coordinate_pairs/paired_la2025.csv`, `paired_w2020.csv`, `candidates_*.csv` | Rubidoux and NCORE coordinate-matched pairs | PurpleAir API + EPA AQS | **documented exception** (see below); PurpleAir API-derived, **not redistributed**: obtain PurpleAir data with your own API key |
+| Training dataset (12 U.S. AQS sites, 18 sensors) | Mathieu-Campbell et al. (2024), Atmos. Meas. Tech. 17, 6735-6749, https://doi.org/10.5194/amt-17-6735-2024; data release https://doi.org/10.5281/zenodo.14109566 | `raw/training/r0_5km_processeddata_PA_AQS_Jan2021_Aug2023_Final.csv` | `2558e212594177ea85b81d2aa5329889275310ddbd2e1ade6137dab8b670917a` |
+| U.S. ambient, documented smoke and nearby-reference smoke records | Barkjohn (2023), U.S. EPA ORD, https://doi.org/10.23719/1528138 (archive `Dataset_PurpleAirSmoke_Barkjohn_3_15_23.zip`, used unopened) | `raw/barkjohn/Dataset_PurpleAirSmoke_Barkjohn_3_15_23.zip` | `f235f42a2d2d8c3e9730c14daffd6c0387977b082b0c0fc948d232d66933b421` |
+| Phoenix collocation (three PurpleAir sensors, T640X reference) | Clements (2025), U.S. EPA ORD, https://doi.org/10.23719/1531904 | `raw/phoenix/PA01_durango_pm25pm10.csv` | `da7a80e1751ccc047fac8f36b1c28fd074602990a666d534beb41d9d6b7d1e8c` |
+| | | `raw/phoenix/PA03_durango_pm25pm10.csv` | `299e8e029e281371e25fd1fd5742ba7c3e7c8c6dd03a84ca12e6f4349a0672a3` |
+| | | `raw/phoenix/PA05_durango_pm25pm10.csv` | `8d8c52b1168de234925f67a8c407ea7bb7384e6747b63bf0178e7247d27f4ac0` |
+| | | `raw/phoenix/ref-met_durango_may.csv` | `e314f036488b7c101f3d08e2e562f61f6475027ebbdf571cb3a7a0001219b92f` |
+| Delhi, Hamirpur, Bengaluru collocations (PurpleAir and BAM) | Campmier et al. (2023), Dryad, https://doi.org/10.6078/D1RQ70 | `raw/india/Campmier_Manuscript_Data.xlsx` | `ea0fd6f98597762144e027afd304bd14ce11d512650673e165a3f52115e81fbf` |
+| BLUM-i official function, lookup matrices and examples (Supplement only) | Caseiro et al. (2022), Environ. Sci.: Atmos. 2, 1400-1410, https://doi.org/10.1039/D2EA00085G; archive https://doi.org/10.5281/zenodo.5549675 | `raw/blumi/Caseiro_BLUMi_official_Zenodo_5549675.zip` | `1626d6d5175b7733a1d44f7e324e2e6f95e57c4d106fa9eee217598c58f982ae` |
 
-SHA-256 of every archived analysis input: `provenance/INPUT_SHA256_archived.txt`.
+Check with `sha256sum -c data/CHECKSUMS.sha256` from the folder that contains `raw/` (the file lists the relative paths above).
+The Phoenix data dictionaries and the Indian-data README are optional documentation and are not read by the code.
 
-## Required fields
+## Variables used
 
-* Development: `date2, AQSID, conc, sensor_index, pm2.5_cf_1_a, pm2.5_cf_1_b, A_B_Avg, humidity_a, temp_Celsius`.
-* Barkjohn hourly tables: `hr, city, id, RH, PA, ref, monitortype` (suffix `_S` on `city` marks smoke-labelled records).
-* Phoenix: sensor files `datetime, RH, PM25a_ATM`; reference file `Date, PM25`.
-* India: `Timestamp, BAM, PA_CF1, PA_RH, City` (plus `PA_ATM, PA_ALT, PA_T, PA_DP`).
-* Coordinate pairs: `sensor_id, monitor_id, time_utc, pa_a, pa_b, PA, RH, ab_ok, ref`; candidate tables `monitor_id, sensor_index, name, dist_m`.
+| Dataset | Variables read |
+|---|---|
+| Training | `date2`, `AQSID`, `conc` (reference), `sensor_index`, `pm2.5_cf_1_a`, `pm2.5_cf_1_b`, `A_B_Avg`, `humidity_a` |
+| U.S. archive | corrected-dataset table inside the zip (`Finaldataset_correcteddatasetwholding_10_26_22.csv`): city, sensor id, hour, PurpleAir reading, RH, reference, record-type fields |
+| Phoenix | `datetime`, `Temp`, `RH`, `PM25a_ATM` (channel A) from the three PurpleAir files; `Date`, `PM25` from the reference file |
+| India | hourly PurpleAir (CF=1 reading, RH, temperature) and BAM columns of the Delhi, Hamirpur and Bangalore sheets |
+| BLUM-i | lookup matrices, example inputs and expected outputs in the archive |
 
-All loaders keep hours with reference >= 1 ug/m3 and compute the label |reading - reference| / reference <= 0.5.
+## Preprocessing
 
-## Rebuilding the Barkjohn hourly tables (reproduced stage)
+`python scripts/00_prepare_inputs.py` reads `raw/` and writes
+`processed/us_ambient_and_documented_smoke_hourly.csv`, `processed/us_ambient_and_nearby_smoke_hourly.csv`,
+`processed/india_hourly_long.csv` and `results/tables/dataset_construction_counts.csv` (all counts quoted in Methods and Supplement S1).
+The U.S. archive holds twelve correction variants of each sensor-hour; the first row per city, sensor and hour is kept after checking that
+the variants agree on the uncorrected reading, humidity and reference.
+The Phoenix and training tables are filtered in memory by `src/purpleair_reliability/data.py`.
+The Phoenix files are read as supplied and require no separate preprocessing step.
 
-1. Download `Dataset_PurpleAirSmoke_Barkjohn_3_15_23.zip` from doi:10.23719/1528138 (sha256 `f235f42a...b421`, see `DATA_SOURCES.csv`) and extract `Finaldataset_correcteddatasetwholding_10_26_22.csv`.
-2. Run `python scripts/preprocessing/build_barkjohn_hourly.py --raw <that csv> --out-root $PURPLEAIR_DATA_ROOT/external`.
+## Licences and provenance
 
-The script keeps the first row of every (city, id, hr) key after confirming that all correction variants agree, then writes the two tables described in its docstring. The original preprocessing script was **not recovered**; this is a reconstruction from the readme and the manuscript's record classification. Run against the raw archive it reproduced both archived tables byte for byte (`provenance/barkjohn_rebuild_log.txt`: same SHA-256, 110,200 and 124,014 rows, no duplicate keys, maximum numeric difference 0). The record-to-category assignment (13 ambient, 5 collocated smoke, 10 nearby smoke; Atascadero split at its row gap) comes from the manuscript, not from the row counts.
-
-## India (reproduced stage)
-
-Download `Campmier_Manuscript_Data.xlsx` from the Dryad record and run `python scripts/preprocessing/prepare_india.py <xlsx>`. The output is byte-identical to the archived `pub_long.csv`.
-
-## Rubidoux and NCORE (documented reproducibility exception)
-
-* Sensor IDs: Rubidoux (AQS 06-065-8001-3) 180081, 1854, 2612, 4748; NCORE (AQS 06-027-0002-1) 17107. The strict 0-10 m set (listed in `provenance/coordinate_pairs/strict_selection.csv`) is selected from the candidate tables (`dist_m`, haversine distance computed by `ext_sites.py discover`; the full candidate tables hold PurpleAir API responses and are not redistributed); the loader asserts 1,124 and 453 hours.
-* `scripts/preprocessing/ext_sites.py` (`discover`, `pull`, `pair`) is the acquisition and pairing tool; it needs a PurpleAir read key in the environment variable `PURPLEAIR_KEY` and the public AQS hourly file. Fields: CF=1 channels A and B (`pm2.5_cf_1_a`, `pm2.5_cf_1_b`), RH (`humidity_a`, else `humidity`), `PA` = arithmetic mean of A and B, hourly timestamps floored to the hour in UTC, best of -1/0/+1 h shift chosen by correlation with the reference, `ref` = AQS parameter 88101.
-* Not archived: the raw PurpleAir history responses and the AQS files for the analysed sensors, the command history and any manual trimming of the candidate tables. The only archived raw extract (sensor 6886, Compton) is not part of the analysis; it has no RH values and the paired file correctly contains no row for it.
-* What can be checked: the paired files are internally consistent (`PA` equals the A/B mean, the `ab_ok` flag follows the stated rule, keys are unique, timestamps are on the hour) - see `tests/test_lightweight.py`. The raw-to-paired transformation cannot be reproduced, so the paired files are archived analysis inputs only (accepted as a documented exception; they are not redistributed, and users must obtain PurpleAir data through PurpleAir's official API with their own key). The manuscript's wording ("coordinate-matched") is unchanged.
+Each dataset keeps the licence and attribution terms of its original archive. Those terms were not re-verified for this repository and
+are not changed by the code licence. Check the landing page of each DOI before redistributing any file. The row-level analysis tables
+built from these sources are derived from PurpleAir and reference data and are therefore not committed.
+The development Zenodo archive used during the study has no verified licence and is excluded from redistribution.

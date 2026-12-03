@@ -1,38 +1,34 @@
-# Python
+# input data (third-party; obtain from the original sources, see data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+data/external/*
+!data/external/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# row-level and large intermediate outputs
+results/intermediate/*
+!results/intermediate/.gitkeep
+results/tables/*.csv.gz
+# environments, caches, temporary files
+.venv/
+venv/
+env/
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
-.venv/
-venv/
-env/
-# LaTeX auxiliary files
-manuscript/*.aux
-manuscript/*.bbl
-manuscript/*.blg
-manuscript/*.log
-manuscript/*.out
-manuscript/*.toc
-manuscript/*.fls
-manuscript/*.fdb_latexmk
-manuscript/*.synctex.gz
-# Operating system / editors
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
-# Data, intermediates and temporary results
-data/raw/
-data/analysis_inputs/
-data/generated/
-results/intermediate/
+.ipynb_checkpoints/
+.cache/
 *.tmp
-tmp/
-# Credentials and local configuration
-.env
-*.key
-*secret*
-*credentials*
-local_config.*
-# Archives
-*.zip
+*.log
+.DS_Store
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk

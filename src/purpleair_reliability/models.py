@@ -1,44 +1,47 @@
-"""Labels and models. Every estimator is fitted on development-training rows only."""
+"""Agreement label and the models compared in the manuscript. Every estimator is fitted on training rows only."""
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import SplineTransformer
 
 from .config import HGB_PARAMS, TOLERANCE
 
 
-def label(reading, reference):
-    """1 if the reading is within +-50% of the reference (reliable), else 0."""
-    return (np.abs(np.asarray(reading) - np.asarray(reference)) / np.asarray(reference) <= TOLERANCE).astype(int)
+def label(reading, reference, tolerance=TOLERANCE):
+    """1 if |reading - reference| / reference <= tolerance (agreement), else 0."""
+    return (np.abs(np.asarray(reading) - np.asarray(reference)) / np.asarray(reference) <= tolerance).astype(int)
 
 
-def hgb():
-    return HistGradientBoostingClassifier(**HGB_PARAMS)
+def hgb(**overrides):
+    """Primary HGB configuration; keyword arguments override it (used only by the Optuna sensitivity analysis)."""
+    return HistGradientBoostingClassifier(**{**HGB_PARAMS, **overrides})
 
 
-def spline_logistic():
-    """Additive spline-logistic baseline: cubic B-splines, six quantile knots per feature, constant extrapolation, L2 logistic (C=1)."""
-    return make_pipeline(
-        SplineTransformer(n_knots=6, degree=3, knots="quantile", extrapolation="constant", include_bias=False),
-        LogisticRegression(C=1.0, max_iter=5000),
-    )
+def rel_disagreement(d):
+    """Relative A/B disagreement |A - B| / ((A + B) / 2)."""
+    return np.abs(d.A - d.B) / ((d.A + d.B) / 2)
 
 
-def fit_models(train):
-    """Return {name: scorer(df) -> score} fitted on `train` (columns PA, RH, Ref)."""
-    y = label(train.PA, train.Ref)
+def abs_disagreement(d):
+    return np.abs(d.A - d.B)
+
+
+def fit_models(train, tolerance=TOLERANCE):
+    """Fit the comparison models on `train` (columns PA, RH, Ref) and return {name: scorer(df) -> ranking score}.
+
+    HGB_PA_RH   primary model, reading + RH
+    HGB_PA      reading-only HGB (same configuration)
+    Logistic    logistic regression on reading + RH (C=1, lbfgs, max_iter=2000)
+    Monotone    +reading if its training ROC-AUC >= 0.5, otherwise -reading
+    """
+    y = label(train.PA, train.Ref, tolerance)
     X2, X1 = train[["PA", "RH"]].values, train[["PA"]].values
-    h1, h2 = hgb().fit(X1, y), hgb().fit(X2, y)
-    lr = LogisticRegression(max_iter=2000).fit(X2, y)
-    iso = IsotonicRegression(out_of_bounds="clip", increasing="auto").fit(train.PA, y)
+    h2, h1 = hgb().fit(X2, y), hgb().fit(X1, y)
+    lr = LogisticRegression(C=1.0, solver="lbfgs", max_iter=2000).fit(X2, y)
     sign = 1 if roc_auc_score(y, train.PA) >= 0.5 else -1
     return {
-        "HGB_PA": lambda d: h1.predict_proba(d[["PA"]].values)[:, 1],
         "HGB_PA_RH": lambda d: h2.predict_proba(d[["PA", "RH"]].values)[:, 1],
-        "Logistic_PA_RH": lambda d: lr.predict_proba(d[["PA", "RH"]].values)[:, 1],
-        "PA_isotonic": lambda d: iso.predict(d.PA),
-        "PA_monotone": lambda d: sign * d.PA.values,
+        "HGB_PA": lambda d: h1.predict_proba(d[["PA"]].values)[:, 1],
+        "Logistic": lambda d: lr.predict_proba(d[["PA", "RH"]].values)[:, 1],
+        "Monotone": lambda d: sign * d.PA.values,
     }

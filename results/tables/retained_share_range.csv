@@ -1,0 +1,19 @@
+variant,dataset,policy,retained_pct
+round() only,Ambient collocations,Band-wise top 50%,49.996610399294966
+round() only,Ambient collocations,Global top 50%,49.99854731398356
+round() only,Ambient collocations,Random 50%,49.99854731398356
+round() only,Documented smoke collocations,Band-wise top 50%,50.02669514148425
+round() only,Documented smoke collocations,Global top 50%,49.97330485851575
+round() only,Documented smoke collocations,Random 50%,49.97330485851575
+round() only,Training dataset,Band-wise top 50%,49.99968170098991
+round() only,Training dataset,Global top 50%,50.00159149505045
+round() only,Training dataset,Random 50%,50.00159149505045
+at least one per band,Ambient collocations,Band-wise top 50%,49.996610399294966
+at least one per band,Ambient collocations,Global top 50%,49.99854731398356
+at least one per band,Ambient collocations,Random 50%,49.99854731398356
+at least one per band,Documented smoke collocations,Band-wise top 50%,50.02669514148425
+at least one per band,Documented smoke collocations,Global top 50%,49.97330485851575
+at least one per band,Documented smoke collocations,Random 50%,49.97330485851575
+at least one per band,Training dataset,Band-wise top 50%,49.99968170098991
+at least one per band,Training dataset,Global top 50%,50.00159149505045
+at least one per band,Training dataset,Random 50%,50.00159149505045

@@ -1,0 +1,41 @@
+file,classification,manuscript analysis supported,inputs,outputs,executed successfully,retained in final repository,reason
+run.py,CURRENT,all (entry point),none,none,yes,yes,Single entry point; runs the four commands in order.
+src/purpleair_reliability/config.py,CURRENT,all,environment variables,none,yes,yes,"Fixed settings and paths; rewritten for the current manuscript (relative paths, no machine paths)."
+src/purpleair_reliability/data.py,CURRENT,Sect. 2.1; Tables 2-6,"raw training, Phoenix files; processed U.S. and India tables",in-memory tables,yes,yes,Loaders and filters. Phoenix loader simplified to read the Temp column as supplied; Rubidoux/NCORE loaders removed (not in the current paper).
+src/purpleair_reliability/models.py,CURRENT,Sect. 2.2-2.3; Table 3,training table,model scorers,yes,yes,"Label, primary HGB, reading-only HGB, logistic, monotone rule, A/B scores."
+src/purpleair_reliability/metrics.py,CURRENT,Sect. 2.4; Tables 3-5,scores,"AUC, bootstrap intervals",yes,yes,"ROC-AUC, site and day-block bootstraps, weighted AUC."
+src/purpleair_reliability/selection.py,CURRENT,Table 6; Fig. 4; S6,scores,retention and review masks,yes,yes,"Global and band-wise retention, review flags, tie weights."
+src/purpleair_reliability/blumi.py,CURRENT,Supplement S2-S5,BLUM-i archive,BLUM-i scores,yes,yes,Python port of the official lookup; matches distributed example outputs exactly.
+src/purpleair_reliability/plotting.py,SUPPORTING,Figs 2-4,none,figure helpers,yes,yes,Plot style helpers carried over from the earlier repository; unchanged logic.
+src/purpleair_reliability/__init__.py,SUPPORTING,-,none,none,yes,yes,Package marker.
+scripts/00_prepare_inputs.py,CURRENT,Sect. 2.1; S1,"raw training, U.S. archive, India workbook",processed tables; dataset_construction_counts.csv,yes,yes,Rewritten from earlier preprocessing scripts; adds counts quoted in Methods and S1.
+scripts/01_run_loso.py,CURRENT,Table 3; Fig. 2,training table,intermediate/loso_scores.csv.gz,yes,yes,Leave-one-site-out scores for all models.
+scripts/02_frozen_scores.py,CURRENT,Table 4; Table 5; Table 6,training and external tables,intermediate/frozen_scores.csv.gz,yes,yes,Frozen primary and comparison models applied to external data.
+scripts/03_table2_datasets.py,CURRENT,Table 2,processed tables,table2_datasets.csv,yes,yes,Dataset description table.
+scripts/04_table3_loso.py,CURRENT,Table 3; Results 3.1,loso scores,table3_*.csv,yes,yes,Equal-weight LOSO summary and paired differences.
+scripts/05_table4_external.py,CURRENT,Table 4; Results 3.2,frozen scores,table4_*.csv; over_under_readings.csv,yes,yes,External ROC-AUC with day-block intervals.
+scripts/06_table5_rh_bands.py,CURRENT,Table 5; Results 3.3,loso and frozen scores,table5_*.csv; rh_whole_record_differences.csv,yes,yes,"Single random stream consumed in the order dataset, band, comparison; required to reproduce the printed 10-25 training limit."
+scripts/07_table6_retention_review.py,CURRENT,Table 6; Results 3.4,loso and frozen scores,table6_*.csv; review_precision_recall.csv; india_retention.csv,yes,yes,Retention and review analyses.
+scripts/08_sensitivity_reference_floor.py,CURRENT,Results 3.1,"loso scores, training table",sensitivity_reference_floor.csv,yes,yes,Written from the Methods description; no original script was archived.
+scripts/09_sensitivity_tolerance.py,CURRENT,Results 3.2,all datasets,sensitivity_tolerance.csv,yes,yes,Written from the Methods description; no original script was archived.
+scripts/10_sensitivity_sarasota.py,CURRENT,Results 3.2,frozen scores,sensitivity_sarasota.csv,yes,yes,Written from the Methods description; no original script was archived.
+scripts/11_figure2_loso.py,CURRENT,Fig. 2,loso scores,figure2.pdf/png; figure2_data_*.csv,yes,yes,Rewritten for current numbering.
+scripts/12_figure3_external.py,CURRENT,Fig. 3,table4 outputs,figure3.pdf/png; figure3_data.csv,yes,yes,"Regenerated from saved values; the original plotting script was not archived. Labels: Nearby-reference smoke records, Documented smoke collocations."
+scripts/13_figure4_score_and_coverage.py,CURRENT,Fig. 4,loso scores,figure4.pdf/png; figure4b_high_concentration.csv,yes,yes,Rewritten for current numbering.
+scripts/verification/verify_against_manuscript.py,CURRENT,all,results tables,MANUSCRIPT_NUMBER_INVENTORY.csv,yes,yes,Compares typed manuscript values with regenerated outputs.
+supplement/blumi/blumi_comparison.py,CURRENT,"S2, S3, valid counts, example check","processed tables, BLUM-i archive, scores",blumi_table_s2/s3.csv; blumi_valid_counts.csv; blumi_example_check.csv,yes,yes,"Repaired: training pooled interval uses 1,000 calendar-day resamples (the Supplement text says site resampling; see DISCREPANCIES.md)."
+supplement/blumi/blumi_selection.py,CURRENT,S4/S6,as above,blumi_table_s4.csv,yes,yes,Fractional tie weights.
+supplement/blumi/blumi_sensitivity.py,CURRENT,S5/S7,as above,blumi_sensitivity_s5.csv; blumi_ab_screen_count.csv,yes,yes,Undefined-cell variants and A/B screen count.
+supplement/optuna/optuna_sensitivity.py,CURRENT,S9,training table,optuna_trials.csv; optuna_summary.json,yes,yes,Written from the S9 description; no original script was archived.
+tests/test_core.py,SUPPORTING,-,synthetic data,none,yes,yes,"Unit tests of label, metrics, selection, A/B rule and model configuration."
+pyproject.toml,SUPPORTING,-,none,none,yes,yes,Installs the shared package in editable mode.
+R function of the BLUM-i archive (not in repository),UNVERIFIED,"S4 R comparison on 177,754 observations",BLUM-i archive,none,no,no,"R is not installed in the build environment, so the R run could not be repeated; Python port matches the distributed examples exactly."
+"earlier repository: scripts/evaluate/*, tables/table1-5.py, figures/fig1-4.py",OBSOLETE,none (older study),-,-,not run,no,Built for the earlier RF/XGBoost study and its figure numbering; superseded by scripts 00-13
+"earlier repository: scripts/preprocessing/ext_sites.py (Rubidoux/NCORE, PurpleAir API)",OBSOLETE,none (older study),-,-,not run,no,Uses PurpleAir API data not in the current paper
+"earlier repository: scripts/preprocessing/prepare_india.py, build_barkjohn_hourly.py",OBSOLETE,none (older study),-,-,not run,no,Superseded by scripts/00_prepare_inputs.py
+"earlier repository: scripts/verification/compare_figures.py, results/figure_comparison/",OBSOLETE,none (older study),-,-,not run,no,Compared figures of the earlier numbering
+"earlier repository: results/*, results/verification_matrix.csv, manuscript/",OBSOLETE,none (older study),-,-,not run,no,Outputs and manuscript files of the earlier version
+"earlier repository: configs/model.yaml, README.md, DATA_LICENSES.md, DATA_SOURCES.csv",OBSOLETE,none (older study),-,-,not run,no,Rewritten for the current manuscript
+figure1_information_flow.tex (TikZ),OBSOLETE,none (older study),-,-,not run,no,Does not match the current Figure 1
+figure_sources/figure_arch.tex (in manuscript zip),OBSOLETE,none (older study),-,-,not run,no,Layout and labels differ from the Figure 1 PDF used in the paper
+"older RF/XGBoost study, Platt scaling, PR-AUC, sensor-identity, LA/Bronx, API code, serialized models, obsolete figures",OBSOLETE,none (older study),-,-,not run,no,Excluded by instruction; not part of the current manuscript

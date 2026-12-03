@@ -1,0 +1,2 @@
+n_all,records_all,auc_all,n_excluding_sarasota,records_excluding_sarasota,auc_excluding_sarasota,ci_lo,ci_hi,difference
+103257,13,0.8247636371011771,94113,12,0.8187134936092187,0.8126240118546312,0.8254586532355708,0.006050143491958315
