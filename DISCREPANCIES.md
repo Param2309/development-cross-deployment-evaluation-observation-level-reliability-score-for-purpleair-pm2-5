@@ -74,11 +74,6 @@ These scripts are labelled in `CODE_AUDIT.csv`. No result relies only on an arch
 
 Figure 1 is a static PDF. The only TikZ source supplied (`figure_arch.tex`, and an older `figure1_information_flow.tex`) does not match the layout and labels of the Figure 1 in the paper, so neither was kept. Figure 1 is not regenerable from code.
 
-## 10. Reproducibility sentence (standing wording versus current manuscript)
+## 10. Unresolved / not changed
 
-The earlier standing wording, which named a Rubidoux/NCORE raw-to-paired stage as a documented exception, refers to data that the current manuscript does not use (no Rubidoux/NCORE or API data). It was not used. The README states instead that the analysis executes deterministically from the specified inputs and that preprocessing from the public sources is included. Authors should confirm the wording for the paper.
-
-## 11. Unresolved / not changed
-
-- Manuscript code-availability text names a GitHub URL and a Zenodo DOI. Nothing was pushed, released or archived here.
 - The licence of the training dataset and the BLUM-i archive is unverified (see `DATA_LICENSES.md`).

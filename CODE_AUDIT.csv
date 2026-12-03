@@ -1,7 +1,7 @@
-file,classification,manuscript analysis supported,inputs,outputs,executed successfully,retained in final repository,reason
+﻿file,classification,manuscript analysis supported,inputs,outputs,executed successfully,retained in final repository,reason
 run.py,CURRENT,all (entry point),none,none,yes,yes,Single entry point; runs the four commands in order.
 src/purpleair_reliability/config.py,CURRENT,all,environment variables,none,yes,yes,"Fixed settings and paths; rewritten for the current manuscript (relative paths, no machine paths)."
-src/purpleair_reliability/data.py,CURRENT,Sect. 2.1; Tables 2-6,"raw training, Phoenix files; processed U.S. and India tables",in-memory tables,yes,yes,Loaders and filters. Phoenix loader simplified to read the Temp column as supplied; Rubidoux/NCORE loaders removed (not in the current paper).
+src/purpleair_reliability/data.py,CURRENT,Sect. 2.1; Tables 2-6,"raw training, Phoenix files; processed U.S. and India tables",in-memory tables,yes,yes,Loaders and filters. Phoenix loader reads the Temp column as supplied.
 src/purpleair_reliability/models.py,CURRENT,Sect. 2.2-2.3; Table 3,training table,model scorers,yes,yes,"Label, primary HGB, reading-only HGB, logistic, monotone rule, A/B scores."
 src/purpleair_reliability/metrics.py,CURRENT,Sect. 2.4; Tables 3-5,scores,"AUC, bootstrap intervals",yes,yes,"ROC-AUC, site and day-block bootstraps, weighted AUC."
 src/purpleair_reliability/selection.py,CURRENT,Table 6; Fig. 4; S6,scores,retention and review masks,yes,yes,"Global and band-wise retention, review flags, tie weights."
@@ -30,12 +30,3 @@ supplement/optuna/optuna_sensitivity.py,CURRENT,S9,training table,optuna_trials.
 tests/test_core.py,SUPPORTING,-,synthetic data,none,yes,yes,"Unit tests of label, metrics, selection, A/B rule and model configuration."
 pyproject.toml,SUPPORTING,-,none,none,yes,yes,Installs the shared package in editable mode.
 R function of the BLUM-i archive (not in repository),UNVERIFIED,"S4 R comparison on 177,754 observations",BLUM-i archive,none,no,no,"R is not installed in the build environment, so the R run could not be repeated; Python port matches the distributed examples exactly."
-"earlier repository: scripts/evaluate/*, tables/table1-5.py, figures/fig1-4.py",OBSOLETE,none (older study),-,-,not run,no,Built for the earlier RF/XGBoost study and its figure numbering; superseded by scripts 00-13
-"earlier repository: scripts/preprocessing/ext_sites.py (Rubidoux/NCORE, PurpleAir API)",OBSOLETE,none (older study),-,-,not run,no,Uses PurpleAir API data not in the current paper
-"earlier repository: scripts/preprocessing/prepare_india.py, build_barkjohn_hourly.py",OBSOLETE,none (older study),-,-,not run,no,Superseded by scripts/00_prepare_inputs.py
-"earlier repository: scripts/verification/compare_figures.py, results/figure_comparison/",OBSOLETE,none (older study),-,-,not run,no,Compared figures of the earlier numbering
-"earlier repository: results/*, results/verification_matrix.csv, manuscript/",OBSOLETE,none (older study),-,-,not run,no,Outputs and manuscript files of the earlier version
-"earlier repository: configs/model.yaml, README.md, DATA_LICENSES.md, DATA_SOURCES.csv",OBSOLETE,none (older study),-,-,not run,no,Rewritten for the current manuscript
-figure1_information_flow.tex (TikZ),OBSOLETE,none (older study),-,-,not run,no,Does not match the current Figure 1
-figure_sources/figure_arch.tex (in manuscript zip),OBSOLETE,none (older study),-,-,not run,no,Layout and labels differ from the Figure 1 PDF used in the paper
-"older RF/XGBoost study, Platt scaling, PR-AUC, sensor-identity, LA/Bronx, API code, serialized models, obsolete figures",OBSOLETE,none (older study),-,-,not run,no,Excluded by instruction; not part of the current manuscript
