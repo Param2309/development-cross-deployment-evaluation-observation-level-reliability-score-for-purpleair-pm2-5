@@ -5,9 +5,14 @@ type: software
 authors:
   - family-names: Anand
     given-names: Param
+    orcid: "https://orcid.org/0009-0000-7221-3716"
   - family-names: Yaqoob
     given-names: Irfan
+    orcid: "https://orcid.org/0000-0001-6057-1962"
   - family-names: Chaudhry
     given-names: Shafique Ahmad
+    orcid: "https://orcid.org/0000-0002-4528-4583"
+version: "1.0.0"
+date-released: "2026-12-08"
 license: BSD-3-Clause
 repository-code: "https://github.com/Param2309/development-cross-deployment-evaluation-observation-level-reliability-score-for-purpleair-pm2-5"
